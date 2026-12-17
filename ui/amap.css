@@ -1,0 +1,40 @@
+.top{height:72px}
+.layout{display:grid;grid-template-columns:minmax(305px,37%) minmax(0,1fr);gap:22px;align-items:start}
+.check{padding:26px 28px;overflow-wrap:anywhere}
+.check p{margin-top:8px}
+.check .actions{margin:20px 0 10px}
+.check .actions button{height:40px}
+.check h2{font-size:16px}
+.check label{font-size:13px;color:var(--muted)}
+.stack{padding:21px 20px 16px}
+input{display:block;width:100%;margin-top:13px;border:1px solid #d7deeb;border-radius:8px;padding:10px 12px;background:white;color:var(--ink)}
+#city{display:inline-block;width:105px;padding:6px 10px;margin:0 0 0 4px}
+#secret{font-size:16px}
+#secret::placeholder{font-size:14px}
+#choices{height:clamp(290px,calc(100vh - 334px),760px);overflow:auto;border-top:1px solid var(--line);scrollbar-width:thin}
+#choices button{display:block;text-align:left;white-space:normal;padding:15px 20px;width:100%;border-bottom:1px solid #e7ecf5;overflow-wrap:anywhere}
+#choices button:hover{background:#f8faff}
+#choices button[aria-pressed=true]{background:var(--tint);box-shadow:inset 3px 0 var(--blue);color:var(--blue)}
+#choices button:focus-visible{outline-offset:-3px}
+#choices span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+#choices em{float:right;font-style:normal;font-size:12px;margin-left:8px}
+.selected{margin-top:16px;border-left:3px solid var(--blue);padding-left:13px}
+.selected strong{font-size:17px}
+.selected p{margin-top:4px}
+#note{font-size:12px}
+#message:not(:empty){margin-top:14px;font-size:14px;font-weight:550}
+.candidate{padding-top:16px}
+.candidate+.candidate{margin-top:14px;border-top:1px solid var(--line)}
+.candidate p{line-height:1.6;margin-top:4px}
+.candidate a{display:inline-block;color:var(--blue);font:600 17px var(--numeric);text-decoration:none;margin:6px 0}
+.candidate a:hover{text-decoration:underline}
+.candidate a:after{content:'  ↗'}
+.candidate span{color:var(--muted);font-size:12px;margin-right:10px}
+.check .line{flex-wrap:wrap}
+@media(max-width:810px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .check{padding:19px}.top{height:60px}
+ .stack{padding:13px 16px}#filter{margin-top:9px}
+ #choices{height:137px}#choices button{padding:11px 16px}
+ .heading{gap:4px}.heading p{font-size:12px}
+}

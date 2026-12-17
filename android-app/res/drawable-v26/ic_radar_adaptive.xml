@@ -1,0 +1,4 @@
+<!-- Keep the 72dp icon in the middle of the 108dp adaptive layer. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_radar"
+    android:inset="16.6667%" />

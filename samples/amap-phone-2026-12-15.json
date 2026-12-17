@@ -1,0 +1,143 @@
+{
+  "sourceName": "高德地图",
+  "sourceType": "真机界面测试",
+  "priceUnit": "元/度",
+  "note": "价格为采集时的页面参考价，数量按高德显示值记录。",
+  "stations": [
+    {
+      "name": "电能侠汽车充电站(南通崇川体育会展中心站)",
+      "address": "崇川区文峰街道桃园路南通体育会展中心",
+      "provider": "电能侠充电",
+      "type": "快充",
+      "totalDisplayed": 62,
+      "idleAtDetail": 12,
+      "idleAtList": 13,
+      "powerLabel": "160.0kW|1000V",
+      "detailPrice": 0.57,
+      "listPrice": 0.57,
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "02:00",
+          "reference": 0.76,
+          "electricity": 0.64,
+          "service": 0.12
+        },
+        {
+          "start": "02:00",
+          "end": "06:00",
+          "reference": 0.53,
+          "electricity": 0.37,
+          "service": 0.16
+        },
+        {
+          "start": "06:00",
+          "end": "10:00",
+          "reference": 0.57,
+          "electricity": 0.57,
+          "service": 0.0
+        },
+        {
+          "start": "10:00",
+          "end": "14:00",
+          "reference": 0.57,
+          "electricity": 0.37,
+          "service": 0.2
+        },
+        {
+          "start": "14:00",
+          "end": "15:00",
+          "reference": 0.76,
+          "electricity": 0.64,
+          "service": 0.12
+        },
+        {
+          "start": "15:00",
+          "end": "22:00",
+          "reference": 0.86,
+          "electricity": 0.86,
+          "service": 0.0
+        },
+        {
+          "start": "22:00",
+          "end": "23:59",
+          "reference": 0.76,
+          "electricity": 0.64,
+          "service": 0.12
+        }
+      ],
+      "observedAt": "2026-12-15T09:28:11+08:00"
+    },
+    {
+      "name": "电能侠汽车充电站(南通崇川三里墩站)",
+      "address": "崇川区学田街道三里墩路臻如府(建设中)",
+      "provider": "电能侠充电",
+      "type": "快充",
+      "totalDisplayed": 36,
+      "idleAtDetail": 11,
+      "idleAtList": 10,
+      "powerLabel": "160.0kW|1000V",
+      "detailPrice": 0.65,
+      "listPrice": 0.65,
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "02:00",
+          "reference": 0.79,
+          "electricity": 0.64,
+          "service": 0.15
+        },
+        {
+          "start": "02:00",
+          "end": "06:00",
+          "reference": 0.57,
+          "electricity": 0.37,
+          "service": 0.2
+        },
+        {
+          "start": "06:00",
+          "end": "10:00",
+          "reference": 0.65,
+          "electricity": 0.64,
+          "service": 0.01
+        },
+        {
+          "start": "10:00",
+          "end": "14:00",
+          "reference": 0.57,
+          "electricity": 0.37,
+          "service": 0.2
+        },
+        {
+          "start": "14:00",
+          "end": "15:00",
+          "reference": 0.79,
+          "electricity": 0.64,
+          "service": 0.15
+        },
+        {
+          "start": "15:00",
+          "end": "20:00",
+          "reference": 0.93,
+          "electricity": 0.93,
+          "service": 0.0
+        },
+        {
+          "start": "20:00",
+          "end": "22:00",
+          "reference": 1.06,
+          "electricity": 0.97,
+          "service": 0.09
+        },
+        {
+          "start": "22:00",
+          "end": "23:59",
+          "reference": 0.79,
+          "electricity": 0.64,
+          "service": 0.15
+        }
+      ],
+      "observedAt": "2026-12-15T09:28:32+08:00"
+    }
+  ]
+}

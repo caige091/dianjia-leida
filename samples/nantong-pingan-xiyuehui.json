@@ -1,0 +1,34 @@
+{
+  "city": "江苏省南通市",
+  "sourceName": "平安好车主",
+  "sourceType": "用户提供的电站详情与价格详情截图",
+  "sampleOnly": true,
+  "timeZone": "Asia/Shanghai",
+  "screenshotDate": null,
+  "screenshotTime": "11:09",
+  "units": {
+    "electricity": "元/度",
+    "service": "元/度",
+    "startingPrice": "元/度起"
+  },
+  "note": "截图未显示日期。时段内为平台展示起价，可能实时变更，以扫码后的实际报价为准。停车费另计。",
+  "stations": [
+    {
+      "name": "南通喜悦汇充电站",
+      "district": "崇川区",
+      "address": "江苏省南通市崇川区(新)秦灶街道喜悦汇商业广场银洲·皇家花园北区",
+      "brand": "特来电",
+      "maxPowerKw": 120,
+      "freeParkingMinutesShown": 180,
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "24:00",
+          "electricity": 0.76,
+          "service": 0.23,
+          "startingPrice": 0.99
+        }
+      ]
+    }
+  ]
+}

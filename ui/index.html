@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="local-key" content="__APP_TOKEN__">
+<title>充电时刻 · 到站比价</title>
+<link href="/mark.svg" rel="icon" type="image/svg+xml">
+<link href="/app.css" rel="stylesheet">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="bar wrap">
+ <div class="brand"><img src="/mark.svg" width="35" height="35" alt="">充电时刻</div>
+ <nav aria-label="主菜单">
+  <button data-page="compare" class="active"><i data-icon="chart"></i>到站比价</button>
+  <button data-page="collect"><i data-icon="phone"></i>手机采集<span class="dot live" hidden></span></button>
+  <button data-page="library"><i data-icon="database"></i>站点管理</button>
+ </nav>
+ <div class="end"><button class="device" data-action="detect" title="点击检测已连接的安卓手机"><span class="dot"></span><span id="model">检测手机</span></button><span class="split"></span><button data-action="help" class="icon" aria-label="使用说明"><i data-icon="help"></i></button><button data-action="quit">退出程序</button></div>
+</div></header>
+<div id="offline" role="status" hidden></div>
+<div id="exitStatus" role="status" hidden></div>
+<main class="wrap">
+<section id="compare">
+ <div class="heading">
+  <div class="title"><h1>到站比价</h1><span id="place" class="place"><i data-icon="pin"></i>南通</span></div>
+  <div class="arrival"><label for="arrival">预计到站</label><div class="time-box"><i data-icon="clock"></i><input id="arrival" type="time" required aria-label="预计到站时间"></div>
+   <div class="segments"><button data-delay="0">现在</button><button data-delay="15">+15 分</button><button data-delay="30" class="chosen">+30 分</button><button data-delay="60">+1 小时</button></div>
+  </div>
+ </div>
+ <section class="paper trends" aria-label="分时价格图">
+  <div class="plot-top"><div class="group"><h2>24 小时电价</h2><span class="muted unit">元 / 度</span></div><div id="legends"></div></div>
+  <div id="chart" tabindex="0" role="slider" aria-label="选择到站时间，方向键每次调整五分钟" aria-valuemin="0" aria-valuemax="1439"></div>
+  <div class="caption"><span><i data-icon="pointer"></i><span id="hint">点击图表可调整到站时间</span></span><span id="chartNote"></span></div>
+ </section>
+ <div class="tools">
+   <div class="group"><h2>充电站</h2><span class="count" id="stationCount">0</span></div>
+   <div class="filters">
+    <label class="search"><i data-icon="search"></i><input id="keyword" type="search" placeholder="搜索站名或地址" aria-label="搜索站名或地址"></label>
+    <select id="kind" aria-label="充电类型"><option value="">全部类型</option><option>快充</option><option>慢充</option><option>超充</option><option>未标注</option></select>
+    <label class="cap"><span>≤</span><input id="cap" type="number" min="0" max="100" step="0.01" placeholder="到站价" aria-label="到站单价上限"><span>元</span></label>
+    <button id="favOnly" aria-pressed="false" data-action="favOnly" class="btn"><i data-icon="star"></i>仅收藏</button>
+   </div>
+ </div>
+ <div class="paper table-wrap" id="prices"></div>
+ <div class="foot"><span id="dataNote"></span><span>北京时间 · 参考价含电费及服务费，不含停车费</span></div>
+</section>
+<section id="collect" hidden>
+ <div class="heading"><div class="title"><h1>手机采集</h1></div><button class="btn" data-action="help"><i data-icon="help"></i>连接说明</button></div>
+ <div class="capture">
+  <div class="paper setup">
+   <div class="pair"><div class="mobile"><i data-icon="phone"></i><span class="dot"></span></div>
+   <div><h2 id="phoneTitle">连接安卓手机</h2><p id="phoneTip">请用 USB 数据线连接手机。</p></div></div>
+   <button class="btn full" data-action="detect"><i data-icon="refresh"></i>检测手机</button>
+   <hr>
+   <h3>采集范围</h3>
+   <div class="range"><label><input type="radio" name="range" value="some" checked>指定数量</label><label><input type="radio" name="range" value="all">当前列表全部</label></div>
+   <label class="limit"><input id="limit" type="number" value="10" min="1" max="9999" step="1"><span>座</span></label>
+   <h3 class="dedup-title">已有站点</h3>
+   <select id="duplicatePolicy" class="full" aria-label="已有站点处理方式">
+    <option value="skip">只采新站（默认）</option>
+    <option value="refresh">采集新站并更新已有站点</option>
+   </select>
+   <p id="policyNote">按完整站名去重。已保存的同名站不再点击，不占采集名额。</p>
+   <p>从当前屏幕开始，采集快充、超充和未标注类型的站点。跳过明确标为慢充的站点，仅支持单一类型和单屏价目表。</p>
+   <p>请保持手机解锁并停在高德充电站搜索列表。仅在获得相应数据使用许可的范围内采集。</p>
+  </div>
+  <div class="paper running">
+   <div class="line"><h2>采集进度</h2><span class="state" id="runState">尚未开始</span></div>
+   <div id="jobHead"></div>
+   <div class="meter" role="progressbar" aria-label="已处理站点"><div id="meter"></div></div>
+   <div id="counters" class="counters"></div>
+   <div id="runMessage" role="status"></div>
+   <div id="actions" class="actions"></div>
+   <p class="background-note">关闭窗口后仍会在后台采集。双击程序可查看进度，彻底退出请点右上角“退出程序”。</p>
+   <hr>
+   <div class="line"><h3>运行记录</h3><span class="muted" id="jobTime"></span></div>
+   <div id="logs"></div>
+  </div>
+ </div>
+</section>
+<section id="library" hidden>
+ <div class="heading"><div class="title"><h1>站点管理</h1><span id="dbCount" class="count">0</span></div>
+  <div class="actions"><button class="btn" data-action="coordinates"><i data-icon="pin"></i>高德坐标</button><button class="btn" data-action="import"><i data-icon="upload"></i>导入 JSON</button><input hidden id="upload" type="file" accept="application/json,.json"><button class="btn" data-action="backup"><i data-icon="database"></i>备份数据</button><button class="btn primary" data-action="export"><i data-icon="download"></i>导出 CSV</button></div>
+ </div>
+ <div class="paper">
+  <div class="line shelf"><label class="search"><i data-icon="search"></i><input type="search" id="dbSearch" placeholder="搜索站名、地址或运营商" aria-label="搜索已保存站点"></label><p id="dbInfo"></p></div>
+  <div class="table-wrap" id="dbTable"></div>
+ </div>
+ <div class="foot"><span id="path"></span><span>备份包含历史和收藏，CSV 仅导出各站最近一次记录</span></div>
+</section>
+</main>
+<dialog id="detail" class="drawer"></dialog>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

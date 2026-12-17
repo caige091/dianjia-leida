@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="local-key" content="__APP_TOKEN__">
+<title>充电时刻 · 高德坐标</title>
+<link href="/mark.svg" rel="icon" type="image/svg+xml">
+<link href="/app.css" rel="stylesheet">
+<link href="/amap.css" rel="stylesheet">
+<script defer src="/amap.js"></script>
+</head>
+<body>
+<header><div class="line wrap top">
+ <div class="brand"><img src="/mark.svg" width="35" height="35" alt="">充电时刻</div>
+ <button id="return" class="link" disabled>返回站点管理</button>
+</div></header>
+<main class="wrap">
+ <div class="heading"><h1>高德坐标</h1><p id="usage">正在读取本机配置…</p></div>
+ <div class="layout">
+  <section class="paper stations">
+   <div class="stack"><div class="line"><h2>本机站点</h2><span class="count" id="count">0</span></div>
+    <input id="filter" type="search" placeholder="搜索站名或地址" aria-label="搜索站名或地址">
+   </div>
+   <div id="choices" aria-label="选择要查的充电站"></div>
+  </section>
+  <div class="paper check">
+   <div class="line">
+    <h2>高德 Web 服务 Key</h2>
+    <div class="group"><span class="state" id="keyStatus">读取中</span>
+     <button class="link" id="change" hidden>更换</button>
+     <button class="link danger" id="forget" hidden>清除</button></div>
+   </div>
+   <div id="entry" hidden>
+    <input id="secret" type="password" autocomplete="new-password" spellcheck="false" autocapitalize="off" placeholder="粘贴 32 位 Web 服务 Key" aria-label="高德 Web 服务 Key">
+    <p>验证成功后，由 Windows 在当前用户下加密保存。备份和导出不含密钥。</p>
+   </div>
+   <hr>
+   <div class="line">
+    <h2>当前站点</h2>
+    <label>城市 <input id="city" value="南通市" maxlength="32" aria-label="查询城市" autocomplete="off"></label>
+   </div>
+   <div class="selected"><strong id="name">正在加载…</strong><p id="address"></p></div>
+   <div class="actions">
+    <button id="query" class="btn primary" disabled>验证并试查 1 站</button>
+    <button id="batch" class="btn" hidden></button>
+    <button id="stop" class="btn" hidden>查完本站后停止</button>
+   </div>
+   <p id="note">先查完整站名；没有精确匹配项时，再查简化站名、地址道路名，并用输入提示和 POI ID 补查。单站最多五次请求。备用查询会把道路名发送给高德；输入提示结果只有同名且地址校验一致时才自动匹配，否则会标为待核对。</p>
+   <p id="message" role="status"></p>
+   <section id="result" hidden>
+    <hr><div class="line"><h2 id="match"></h2><span class="muted">高德 GCJ-02 · 经度，纬度</span></div>
+    <div id="candidates"></div>
+   </section>
+  </div>
+ </div>
+</main>
+<dialog id="confirm"><h2 id="promptTitle"></h2><p id="promptBody"></p>
+ <div class="actions"><button id="no" class="btn">取消</button><button id="yes" class="btn primary">确定</button></div>
+</dialog>
+</body>
+</html>

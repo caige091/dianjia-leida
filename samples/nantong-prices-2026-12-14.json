@@ -1,0 +1,512 @@
+{
+  "city": "江苏省南通市",
+  "sourceName": "无敌电动网",
+  "retrievedOn": "2026-12-14",
+  "timeZone": "Asia/Shanghai",
+  "sampleOnly": true,
+  "units": {
+    "electricity": "元/度",
+    "service": "元/时"
+  },
+  "note": "仅为第三方网页价格样本。pageTime 为页面标示时间，未验证运营商生效日期。按起点含、终点不含查询。服务费单位按原文保留，未经运营商核实，不能与电费直接相加。未计停车费、优惠等。",
+  "stations": [
+    {
+      "district": "崇川区",
+      "label": "小桔 · 鹏远创意产业园",
+      "name": "滴滴充电充电站(南通鹏远创意产业园充电站)",
+      "brand": "小桔充电站",
+      "address": "南通市崇川区国强路99号鹏远创意产业园",
+      "source": "https://www.modiauto.com.cn/cdz/309137.html",
+      "pageTime": "2026-12-14 10:54:05",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "08:00",
+          "electricity": 0.28,
+          "service": 0.39
+        },
+        {
+          "start": "08:00",
+          "end": "11:00",
+          "electricity": 1.15,
+          "service": 0.17
+        },
+        {
+          "start": "11:00",
+          "end": "17:00",
+          "electricity": 0.67,
+          "service": 0.36
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "electricity": 1.15,
+          "service": 0.17
+        },
+        {
+          "start": "22:00",
+          "end": "24:00",
+          "electricity": 0.67,
+          "service": 0.36
+        }
+      ]
+    },
+    {
+      "district": "崇川区",
+      "label": "特来电 · 喜悦汇",
+      "name": "特来电充电站(南通喜悦汇充电站)",
+      "brand": "特来电",
+      "address": "江苏省南通市崇川区秦灶街道喜悦汇商业广场银洲·皇家花园北区",
+      "source": "https://www.modiauto.com.cn/cdz/200104.html",
+      "pageTime": "2026-12-14 10:54:07",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "24:00",
+          "electricity": 0.73,
+          "service": 0.32
+        }
+      ]
+    },
+    {
+      "district": "崇川区",
+      "label": "特来电 · 江海风情街",
+      "name": "特来电充电站(南通江海风情街充电站)",
+      "brand": "特来电",
+      "address": "南通市崇川区工农北路江海风情街",
+      "source": "https://www.modiauto.com.cn/cdz/200114.html",
+      "pageTime": "2026-12-14 10:54:08",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "24:00",
+          "electricity": 0.8,
+          "service": 0.26
+        }
+      ]
+    },
+    {
+      "district": "崇川区",
+      "label": "小鹏 · 崇川大有境 S4",
+      "name": "小鹏充电站(S4超快充-南通崇川大有境站)",
+      "brand": "小鹏充电站",
+      "address": "崇川大有境地下B2层(入口：星城路)122-125车位，江苏省南通市崇川区观畅路38号悦汇园28幢",
+      "source": "https://www.modiauto.com.cn/cdz/92636.html",
+      "pageTime": "2026-12-14 10:52:35",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "07:00",
+          "electricity": 0.88,
+          "service": 0.2
+        },
+        {
+          "start": "07:00",
+          "end": "10:00",
+          "electricity": 0.88,
+          "service": 0.3
+        },
+        {
+          "start": "10:00",
+          "end": "11:00",
+          "electricity": 0.88,
+          "service": 0.5
+        },
+        {
+          "start": "11:00",
+          "end": "13:00",
+          "electricity": 0.88,
+          "service": 0.6
+        },
+        {
+          "start": "13:00",
+          "end": "18:00",
+          "electricity": 0.88,
+          "service": 0.5
+        },
+        {
+          "start": "18:00",
+          "end": "21:00",
+          "electricity": 0.88,
+          "service": 0.6
+        },
+        {
+          "start": "21:00",
+          "end": "24:00",
+          "electricity": 0.88,
+          "service": 0.3
+        }
+      ]
+    },
+    {
+      "district": "崇川区",
+      "label": "蔚来 · CBD 大有境",
+      "name": "蔚来能源充电站(南通CBD大有境超充站)",
+      "brand": "蔚来充电站",
+      "address": "江苏省南通市崇川区桃园路12号",
+      "source": "https://www.modiauto.com.cn/cdz/219241.html",
+      "pageTime": "2026-12-14 10:54:09",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "06:00",
+          "electricity": 0.86,
+          "service": 0.2
+        },
+        {
+          "start": "06:00",
+          "end": "08:00",
+          "electricity": 0.86,
+          "service": 0.25
+        },
+        {
+          "start": "08:00",
+          "end": "11:00",
+          "electricity": 0.86,
+          "service": 0.3
+        },
+        {
+          "start": "11:00",
+          "end": "13:00",
+          "electricity": 0.86,
+          "service": 0.25
+        },
+        {
+          "start": "13:00",
+          "end": "15:00",
+          "electricity": 0.86,
+          "service": 0.3
+        },
+        {
+          "start": "15:00",
+          "end": "18:00",
+          "electricity": 0.86,
+          "service": 0.25
+        },
+        {
+          "start": "18:00",
+          "end": "21:00",
+          "electricity": 0.86,
+          "service": 0.3
+        },
+        {
+          "start": "21:00",
+          "end": "22:00",
+          "electricity": 0.86,
+          "service": 0.25
+        },
+        {
+          "start": "22:00",
+          "end": "24:00",
+          "electricity": 0.86,
+          "service": 0.2
+        }
+      ]
+    },
+    {
+      "district": "崇川区",
+      "label": "蔚来 · 体育会展中心",
+      "name": "蔚来能源充电站(南通体育会展中心)",
+      "brand": "蔚来充电站",
+      "address": "江苏省南通市崇川区翔立方.青跃运动游泳健身馆对面",
+      "source": "https://www.modiauto.com.cn/cdz/91713.html",
+      "pageTime": "2026-12-14 10:54:10",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "05:00",
+          "electricity": 0.77,
+          "service": 0.42
+        },
+        {
+          "start": "05:00",
+          "end": "09:00",
+          "electricity": 0.77,
+          "service": 0.45
+        },
+        {
+          "start": "09:00",
+          "end": "16:00",
+          "electricity": 0.77,
+          "service": 0.53
+        },
+        {
+          "start": "16:00",
+          "end": "22:00",
+          "electricity": 0.77,
+          "service": 0.48
+        },
+        {
+          "start": "22:00",
+          "end": "24:00",
+          "electricity": 0.77,
+          "service": 0.55
+        }
+      ]
+    },
+    {
+      "district": "通州区",
+      "label": "蔚景云 · 华山花苑",
+      "name": "蔚景云充电站(濠河能源华山花苑充电站)",
+      "brand": "蔚景云充电站",
+      "address": "江苏省南通市通州区金新街道杏园西路华山花苑",
+      "source": "https://www.modiauto.com.cn/cdz/200150.html",
+      "pageTime": "2026-12-14 10:54:11",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "08:00",
+          "electricity": 0.75,
+          "service": 0.23
+        },
+        {
+          "start": "08:00",
+          "end": "12:00",
+          "electricity": 0.85,
+          "service": 0.23
+        },
+        {
+          "start": "12:00",
+          "end": "20:00",
+          "electricity": 0.85,
+          "service": 0.23
+        },
+        {
+          "start": "20:00",
+          "end": "24:00",
+          "electricity": 0.85,
+          "service": 0.23
+        }
+      ]
+    },
+    {
+      "district": "如皋市",
+      "label": "云快充 · 吴窑镇龙河村",
+      "name": "云快充充电站(吴窑镇-龙河村-快充站)",
+      "brand": "新电途",
+      "address": "吴窑镇龙河村村委会西188米路北",
+      "source": "https://www.modiauto.com.cn/cdz/259449.html",
+      "pageTime": "2026-12-14 10:52:35",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "08:00",
+          "electricity": 0.78,
+          "service": 0.1
+        },
+        {
+          "start": "08:00",
+          "end": "09:30",
+          "electricity": 0.76,
+          "service": 0.1
+        },
+        {
+          "start": "09:30",
+          "end": "16:00",
+          "electricity": 0.66,
+          "service": 0.1
+        },
+        {
+          "start": "16:00",
+          "end": "18:30",
+          "electricity": 0.76,
+          "service": 0.1
+        },
+        {
+          "start": "18:30",
+          "end": "24:00",
+          "electricity": 0.78,
+          "service": 0.1
+        }
+      ]
+    },
+    {
+      "district": "如皋市",
+      "label": "云快充 · 江安购物中心",
+      "name": "云快充充电站(顺荣捷鑫江安购物中心充电站(原))",
+      "brand": "云快充充电站",
+      "address": "江安镇鑫江安购物广场",
+      "source": "https://www.modiauto.com.cn/cdz/259555.html",
+      "pageTime": "2026-12-14 10:54:13",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "06:00",
+          "electricity": 0.85,
+          "service": 0.17
+        },
+        {
+          "start": "06:00",
+          "end": "12:00",
+          "electricity": 0.85,
+          "service": 0.17
+        },
+        {
+          "start": "12:00",
+          "end": "21:00",
+          "electricity": 0.95,
+          "service": 0.14
+        },
+        {
+          "start": "21:00",
+          "end": "24:00",
+          "electricity": 0.85,
+          "service": 0.17
+        }
+      ]
+    },
+    {
+      "district": "如皋市",
+      "label": "星星充电 · 茂丰蒲西",
+      "name": "星星充电充电站(南通茂丰蒲西站(蒲西医院东隔壁))",
+      "brand": "星星充电站",
+      "address": "中心路如皋市蒲西医院",
+      "source": "https://www.modiauto.com.cn/cdz/92552.html",
+      "pageTime": "2026-12-14 10:54:14",
+      "note": "原表截止 23:59，未补齐最后一分钟。",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "06:00",
+          "electricity": 0.82,
+          "service": 0.17
+        },
+        {
+          "start": "06:00",
+          "end": "18:00",
+          "electricity": 0.9,
+          "service": 0.19
+        },
+        {
+          "start": "18:00",
+          "end": "23:59",
+          "electricity": 0.9,
+          "service": 0.09
+        }
+      ]
+    },
+    {
+      "district": "启东市",
+      "label": "国网 · 吕四港服务区（扬州方向）",
+      "name": "国家电网充电站(国网启扬高速吕四港服务区(扬州方向)充电站)",
+      "brand": "国家电网充电站",
+      "address": "南通市启东市启扬高速吕四港服务区",
+      "source": "https://www.modiauto.com.cn/cdz/260033.html",
+      "pageTime": "2026-12-14 10:54:15",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "08:00",
+          "electricity": 0.25,
+          "service": 0.7
+        },
+        {
+          "start": "08:00",
+          "end": "12:00",
+          "electricity": 1.03,
+          "service": 0.7
+        },
+        {
+          "start": "12:00",
+          "end": "17:00",
+          "electricity": 0.6,
+          "service": 0.7
+        },
+        {
+          "start": "17:00",
+          "end": "21:00",
+          "electricity": 1.03,
+          "service": 0.7
+        },
+        {
+          "start": "21:00",
+          "end": "24:00",
+          "electricity": 0.6,
+          "service": 0.7
+        }
+      ]
+    },
+    {
+      "district": "海门区",
+      "label": "蔚来 · 海门大剧院",
+      "name": "蔚来超级充电站(南通海门大剧院站)",
+      "brand": "蔚来充电站",
+      "address": "江苏省南通市海门区海门街道东布洲中路88号",
+      "source": "https://www.modiauto.com.cn/cdz/91979.html",
+      "pageTime": "2026-12-14 10:54:15",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "06:00",
+          "electricity": 0.67,
+          "service": 0.4
+        },
+        {
+          "start": "06:00",
+          "end": "08:00",
+          "electricity": 0.67,
+          "service": 0.45
+        },
+        {
+          "start": "08:00",
+          "end": "11:00",
+          "electricity": 0.67,
+          "service": 0.51
+        },
+        {
+          "start": "11:00",
+          "end": "18:00",
+          "electricity": 0.67,
+          "service": 0.45
+        },
+        {
+          "start": "18:00",
+          "end": "20:00",
+          "electricity": 0.67,
+          "service": 0.51
+        },
+        {
+          "start": "20:00",
+          "end": "22:00",
+          "electricity": 0.67,
+          "service": 0.45
+        },
+        {
+          "start": "22:00",
+          "end": "24:00",
+          "electricity": 0.67,
+          "service": 0.4
+        }
+      ]
+    },
+    {
+      "district": "如东县",
+      "label": "蔚景云 · 兴灶新能源",
+      "name": "蔚景云充电站(兴灶新能源充电站)",
+      "brand": "蔚景云充电站",
+      "address": "江苏省南通市如东县栟茶镇兴灶饭店",
+      "source": "https://www.modiauto.com.cn/cdz/92396.html",
+      "pageTime": "2026-12-14 10:54:16",
+      "periods": [
+        {
+          "start": "00:00",
+          "end": "09:00",
+          "electricity": 0.78,
+          "service": 0.2
+        },
+        {
+          "start": "09:00",
+          "end": "21:00",
+          "electricity": 0.98,
+          "service": 0.2
+        },
+        {
+          "start": "21:00",
+          "end": "24:00",
+          "electricity": 0.78,
+          "service": 0.2
+        }
+      ]
+    }
+  ]
+}
