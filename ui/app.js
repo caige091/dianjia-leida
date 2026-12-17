@@ -81,7 +81,7 @@ function navigate(page) {
  for(const b of $$('nav button')) {
   const active=b.dataset.page===page
   b.classList.toggle('active',active)
-  if(active){b.setAttribute('aria-current','page');document.title='充电时刻 · '+b.textContent.trim()}
+  if(active){b.setAttribute('aria-current','page');document.title='电价雷达 · '+b.textContent.trim()}
   else b.removeAttribute('aria-current')
   $('#'+b.dataset.page).hidden=!active
  }
@@ -338,7 +338,7 @@ async function pulse(){
   failures++
   const banner=$('#offline')
   banner.hidden=false
-  banner.textContent=failures<5?'暂时无法获取采集进度，正在自动重连…':'仍在自动重连。如果后台已关闭，请双击“充电时刻”重新打开。'
+  banner.textContent=failures<5?'暂时无法获取采集进度，正在自动重连…':'仍在自动重连。如果后台已关闭，请双击“电价雷达”重新打开。'
   // 服务重启后旧窗口的密钥失效。仅重新加载页面，不重放任何操作。
   if(e.status===403){
    try{
@@ -363,12 +363,12 @@ function showExit(message){
  $('#exitStatus').textContent=message
 }
 async function quit(){
- if(!await modal('退出充电时刻？','<p>将关闭本机服务。若正在采集，会先处理完当前站并保留进度。只想让采集在后台继续，请取消并直接关闭窗口。</p>','退出程序',true,true))return
+ if(!await modal('退出电价雷达？','<p>将关闭本机服务。若正在采集，会先处理完当前站并保留进度。只想让采集在后台继续，请取消并直接关闭窗口。</p>','退出程序',true,true))return
  $('#exitStatus').hidden=false
  $('#exitStatus').textContent='正在退出，请等待当前操作完成。'
  try{
   await api('quit')
-  showExit('已退出充电时刻，可以关闭此窗口。')
+  showExit('已退出电价雷达，可以关闭此窗口。')
  }catch(e){
   if(!exiting)$('#exitStatus').hidden=true
   throw e
@@ -376,7 +376,7 @@ async function quit(){
 }
 async function download(name){
  const url=URL.createObjectURL(await api(name,{},true)),a=document.createElement('a')
- a.href=url;a.download=(name==='backup'?'充电时刻备份':'充电站分时价')+'-'+new Date(Date.now()+28800000).toISOString().slice(0,10)+(name==='backup'?'.json':'.csv')
+ a.href=url;a.download=(name==='backup'?'电价雷达备份':'充电站分时价')+'-'+new Date(Date.now()+28800000).toISOString().slice(0,10)+(name==='backup'?'.json':'.csv')
  document.body.appendChild(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(url),30000)
 }

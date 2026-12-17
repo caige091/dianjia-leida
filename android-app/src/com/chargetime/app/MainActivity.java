@@ -343,7 +343,7 @@ public class MainActivity extends Activity implements LocationListener {
         }else{
             webUri=Uri.parse("https://uri.amap.com/search").buildUpon().appendQueryParameter("keyword",name+" "+address).appendQueryParameter("city","南通市");
         }
-        webUri.appendQueryParameter("src","ChargeTime").appendQueryParameter("callnative","1");
+        webUri.appendQueryParameter("src","电价雷达").appendQueryParameter("callnative","1");
         try{startActivity(new Intent(Intent.ACTION_VIEW,webUri.build()));}
         catch(android.content.ActivityNotFoundException|SecurityException e){Toast.makeText(this,"无法打开地图，请安装高德地图或浏览器",Toast.LENGTH_LONG).show();}
     }

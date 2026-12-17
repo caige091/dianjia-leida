@@ -1,4 +1,4 @@
-# 充电时刻：技术说明
+# 电价雷达：技术说明
 
 在 Windows 上可按下方“源码运行与构建”运行或打包程序。构建产物保存在本地 `dist/`，不纳入仓库。
 
@@ -35,7 +35,7 @@
 ~~~powershell
 python -B -X utf8 desktop.py
 python -m pip install pyinstaller==6.22.2
-python -m PyInstaller --workpath .qa\build --distpath dist ChargeTime.spec
+python -m PyInstaller --workpath .qa\build --distpath dist EnergyRadar.spec
 ~~~
 
 开发时可运行以下命令在不同端口和空白数据库中调试，生产库默认为 %LOCALAPPDATA%\ChargeTime\stations.sqlite3。请勿用多个服务并发操作同一任务库。

@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import time
 
-EXE = Path(os.environ.get("CHARGE_EXE", Path(__file__).resolve().parents[1]/'dist'/'充电时刻.exe')).resolve()
+EXE = Path(os.environ.get("CHARGE_EXE", Path(__file__).resolve().parents[1]/'dist'/'电价雷达.exe')).resolve()
 with TemporaryDirectory() as tmp:
     for n in range(2):
         with socket.socket() as s:

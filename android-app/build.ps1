@@ -40,7 +40,8 @@ if (-not (Test-Path -LiteralPath (Join-Path $assetsDir 'stations.json') -PathTyp
 
 $unsignedApk = Join-Path $workDir 'unsigned.apk'
 $alignedApk = Join-Path $workDir 'aligned.apk'
-$outputApk = Join-Path $workDir 'ChargeTime.apk'
+$apkName = (-join @(0x7535, 0x4ef7, 0x96f7, 0x8fbe | ForEach-Object { [char]$_ })) + '.apk'
+$outputApk = Join-Path $workDir $apkName
 $keystore = Join-Path $buildDir 'debug.keystore'
 Invoke-Tool $aapt @('compile', '--dir', $resDir, '-o', $compiledRes)
 Invoke-Tool $aapt @('link', '-I', $androidJar, '--manifest', $manifest, '--min-sdk-version', '23', '--target-sdk-version', '35', '-A', $assetsDir, '--java', $sourceDir, '-o', $unsignedApk, $compiledRes)
@@ -58,6 +59,6 @@ if (-not (Test-Path -LiteralPath $keystore -PathType Leaf)) {
 }
 Invoke-Tool $apksigner @('sign', '--ks', $keystore, '--ks-key-alias', 'chargetime-debug', '--ks-pass', 'pass:android', '--key-pass', 'pass:android', '--out', $outputApk, $alignedApk)
 Invoke-Tool $apksigner @('verify', $outputApk)
-$finalApk = Join-Path $buildDir 'ChargeTime.apk'
+$finalApk = Join-Path $buildDir $apkName
 Copy-Item -LiteralPath $outputApk -Destination $finalApk -Force
 Write-Host "APK: $finalApk"

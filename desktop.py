@@ -192,7 +192,7 @@ class Handler(BaseHTTPRequestHandler):
                     app.quit_replied.set()
             if name in ("backup","export"):
                 ext = 'json' if name == 'backup' else 'csv'
-                return self.reply(200,result,'application/json' if ext=='json' else 'text/csv','charge-times.'+ext)
+                return self.reply(200,result,'application/json' if ext=='json' else 'text/csv','electricity-price-radar.'+ext)
             self.reply(200,result)
         except (ValueError, RuntimeError, TimeoutError, subprocess.SubprocessError, FileNotFoundError) as exc:
             self.reply(400,{"error":str(exc) or "操作失败，请检查手机连接。"})
@@ -266,9 +266,9 @@ def run():
             return run_coordinates(args.data_dir, 18764, False)
         if info.get("version") == 3:
             open_window('http://%s:%s/' % (LOOPBACK,args.port))
-            raise RuntimeError("旧版充电时刻仍在运行。请在旧窗口右上角点击“退出程序”，再打开新版。")
+            raise RuntimeError("旧版电价雷达仍在运行。请在旧窗口右上角点击“退出程序”，再打开新版。")
         if info.get("version", 1) < 3:
-            raise RuntimeError("旧版充电时刻仍在运行。请关闭所有旧版窗口，等待约 1 分钟后重新打开新版。")
+            raise RuntimeError("旧版电价雷达仍在运行。请关闭所有旧版窗口，等待约 1 分钟后重新打开新版。")
         open_window('http://%s:%s/' % (LOOPBACK,args.port))
         return
     with server:
@@ -296,4 +296,4 @@ if __name__ == "__main__":
         if not getattr(sys,'frozen',False) or sys.stdout is not None:
             raise
         import ctypes
-        ctypes.windll.user32.MessageBoxW(0, str(exc), "充电时刻启动失败", 16)
+        ctypes.windll.user32.MessageBoxW(0, str(exc), "电价雷达启动失败", 16)

@@ -19,6 +19,6 @@ a = Analysis(['desktop.py'], pathex=[SPECPATH], binaries=deps,
               'PyQt5','PyQt6','scipy','selenium','playwright','matplotlib','IPython','pytest'],
     noarchive=False)
 pyz = PYZ(a.pure)
-exe = EXE(pyz,a.scripts,a.binaries,a.datas,[],name='充电时刻',debug=False,
+exe = EXE(pyz,a.scripts,a.binaries,a.datas,[],name='电价雷达',debug=False,
           bootloader_ignore_signals=False,strip=False,upx=False,console=False,
           disable_windowed_traceback=False,icon='ui/mark.ico')

@@ -1,30 +1,31 @@
-# 充电时刻
+# 电价雷达
 
 查看充电站的分时电价，比较预计到站时的价格。项目包含 Windows 本地比价与采集界面，以及使用本地数据的 Android 比价应用。
 
-> 截图中的电价和站点仅供演示，采集时间为 2026 年 12 月；实际价格请以充电站现场为准，参考价不含停车费。
+> 仓库中的样本数据采集于 2026 年 12 月；实际价格请以充电站现场为准，参考价不含停车费。
 
-## 界面预览
+## 使用流程
+
+```mermaid
+flowchart LR
+    A[手机打开充电站列表] --> B[桌面端采集]
+    B --> C[本地保存站点与分时价格]
+    C --> D[选择到站时间并比价]
+    C --> E[导出数据并构建 Android 应用]
+    C --> F[按需核验高德坐标]
+```
 
 ### 到站比价
 
 选择预计到站时间，在 24 小时价格曲线上比较站点，并按站名、类型或到站价筛选。
 
-![桌面端到站比价界面，展示两座充电站的分时价格曲线和到站价](docs/images/desktop-comparison.png)
-
 ### 手机采集与坐标核验
 
 桌面端通过 USB 连接 Android 手机，读取高德当前充电站列表中的可识别信息，保存到本地；也可以主动查询和核对站点坐标。
 
-| 手机采集（测试画面） | 坐标核验（模拟结果） |
-| :---: | :---: |
-| ![手机采集页，显示测试设备和采集进度](docs/images/desktop-collection.png) | ![坐标核验页，显示模拟匹配结果](docs/images/coordinates-demo.png) |
-
 ### Android 比价
 
 Android 应用使用打包在应用内的站点数据，支持到站时间、价格与距离筛选，以及查看分时价和打开地图。
-
-<img src="docs/images/android-home.png" alt="Android 端充电站列表和到站参考价" width="320">
 
 ## 快速开始
 
@@ -54,7 +55,7 @@ Windows 桌面版可使用 PyInstaller 打包：
 
 ```powershell
 python -m pip install pyinstaller==6.22.2
-python -m PyInstaller --workpath .qa\build --distpath dist ChargeTime.spec
+python -m PyInstaller --workpath .qa\build --distpath dist EnergyRadar.spec
 ```
 
 Android 版需要 JDK、Android SDK Platform 36 和 Build Tools 35.0.0。设置 `ANDROID_SDK_ROOT` 后运行：
@@ -63,7 +64,7 @@ Android 版需要 JDK、Android SDK Platform 36 和 Build Tools 35.0.0。设置 
 .\android-app\build.ps1
 ```
 
-生成的调试 APK 位于 `android-app/build/ChargeTime.apk`。构建产物和调试签名文件不纳入仓库。
+生成的调试 APK 位于 `android-app/build/电价雷达.apk`。构建产物和调试签名文件不纳入仓库。
 
 ## 数据与限制
 

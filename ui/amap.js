@@ -89,7 +89,7 @@ function node(tag,text,style=''){
 function marker(label,point,name){
  const position=point.longitude.toFixed(6)+','+point.latitude.toFixed(6)
  const row=node('div',''),link=node('a',position.replace(',',', '))
- link.href='https://uri.amap.com/marker?coordinate=gaode&src=ChargeTime&position='+position+'&name='+encodeURIComponent(name)
+ link.href='https://uri.amap.com/marker?coordinate=gaode&src=EnergyRadar&position='+position+'&name='+encodeURIComponent(name)
  link.target='_blank'
  link.rel='noopener noreferrer'
  link.title='在高德地图查看'+label
