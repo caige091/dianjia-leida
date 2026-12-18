@@ -35,6 +35,8 @@ flowchart LR
 
 Android 应用使用打包在应用内的站点数据，可选择到站时刻查询参考价格，按价格或距离排序、设置距离范围，并查看分时价和打开地图。
 
+[下载 Android 最新测试版](https://github.com/caige091/dianjia-leida/raw/refs/heads/main/downloads/dianjia-leida.apk)。该版本使用调试签名，站点价格为离线快照。
+
 ## 快速开始
 
 在 Windows 的项目根目录运行（需要 Python 3.10）：
