@@ -26,7 +26,6 @@ import android.os.SystemClock;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -46,14 +45,10 @@ public class MainActivity extends Activity implements LocationListener {
     private String selectedCity="南通";
     private EditText search; private JSONArray stations = new JSONArray();
     private int minute; private Location position; private LocationManager manager;
-    private boolean rangeEnabled=false;
     private boolean sortByDistance=false;
     private boolean priceDescending=false, distanceDescending=false;
     private boolean priceSortChosen=false, distanceSortChosen=false;
     private int distanceLimit=0;
-    private int rangeStart, rangeEnd;
-    private Double minLimit=null, maxLimit=null;
-    private PriceFilter.Mode priceMode=PriceFilter.Mode.MINIMUM;
     private double[] converted;
     private final Handler locationHandler = new Handler(Looper.getMainLooper());
     private final Runnable expireLocation = () -> {
@@ -66,7 +61,7 @@ public class MainActivity extends Activity implements LocationListener {
     private static final float LOCATION_MAX_ERROR_METERS = 200f;
 
     public void onCreate(Bundle state) { super.onCreate(state); getWindow().setStatusBarColor(CANVAS); getWindow().setNavigationBarColor(CANVAS);
-        Calendar c=Calendar.getInstance(TimeZone.getTimeZone("Asia/Shanghai")); c.add(Calendar.MINUTE,30); minute=c.get(Calendar.HOUR_OF_DAY)*60+c.get(Calendar.MINUTE);rangeStart=minute;rangeEnd=(minute+60)%1440;
+        Calendar c=Calendar.getInstance(TimeZone.getTimeZone("Asia/Shanghai")); c.add(Calendar.MINUTE,30); minute=c.get(Calendar.HOUR_OF_DAY)*60+c.get(Calendar.MINUTE);
         manager=(LocationManager)getSystemService(LOCATION_SERVICE);
         try (InputStream in=getAssets().open("stations.json"); ByteArrayOutputStream out=new ByteArrayOutputStream()) {
             byte[] buf=new byte[8192]; int n; while((n=in.read(buf))!=-1)out.write(buf,0,n);
@@ -104,7 +99,7 @@ public class MainActivity extends Activity implements LocationListener {
         LinearLayout controls=new RadarPanel();controls.setGravity(Gravity.CENTER_VERTICAL);controls.setPadding(dp(16),dp(12),dp(10),dp(12));root.addView(controls,margin(-1,dp(86),8,8));
         LinearLayout timeBox=new LinearLayout(this);timeBox.setOrientation(LinearLayout.VERTICAL);controls.addView(timeBox,new LinearLayout.LayoutParams(0,-2,1));
         timeBox.addView(text("预计到站 · 参考电价",11,MUTED));timeLabel=text("",19,INK);timeLabel.setTypeface(Typeface.DEFAULT,Typeface.BOLD);timeBox.addView(timeLabel,margin(-2,-2,7,0));
-        Button time=button("修改时间");time.setTextColor(GREEN);time.setBackground(touchShape(Color.rgb(23,57,67),11,0)); controls.addView(time,new LinearLayout.LayoutParams(dp(84),dp(38))); time.setOnClickListener(v->new TimePickerDialog(this,(picker,h,m)->{minute=h*60+m;rangeEnabled=false;render();},minute/60,minute%60,true).show());
+        Button time=button("修改时间");time.setTextColor(GREEN);time.setBackground(touchShape(Color.rgb(23,57,67),11,0)); controls.addView(time,new LinearLayout.LayoutParams(dp(84),dp(38))); time.setOnClickListener(v->new TimePickerDialog(this,(picker,h,m)->{minute=h*60+m;render();},minute/60,minute%60,true).show());
         LinearLayout locationRow=new LinearLayout(this);locationRow.setGravity(Gravity.CENTER_VERTICAL);root.addView(locationRow,margin(-1,dp(38),0,5));
         TextView pin=text("◉",15,GREEN);locationRow.addView(pin);locationLabel=text("点击定位，查看附近充电站",12,MUTED);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.leftMargin=dp(7);locationRow.addView(locationLabel,lp);locationButton=button("定位");locationButton.setTextSize(12);locationButton.setBackgroundColor(Color.TRANSPARENT);locationRow.addView(locationButton,new LinearLayout.LayoutParams(dp(76),dp(38)));locationButton.setOnClickListener(v->locate());
         search=new EditText(this);search.setSingleLine(true);search.setTextSize(14);search.setTextColor(INK);search.setHintTextColor(Color.rgb(150,163,170));search.setHint("⌕   搜索站名、地址或运营商");search.setPadding(dp(14),0,dp(14),0);search.setBackground(shape(WHITE,13,LINE));root.addView(search,margin(-1,dp(44),0,8));
@@ -115,7 +110,6 @@ public class MainActivity extends Activity implements LocationListener {
         priceSortButton.setOnClickListener(v->showPriceSort());distanceSortButton.setOnClickListener(v->showDistanceSort());distanceFilterButton.setOnClickListener(v->showDistanceFilter());
         LinearLayout filterRow=new LinearLayout(this);filterRow.setGravity(Gravity.CENTER_VERTICAL);root.addView(filterRow,margin(-1,dp(43),3,0));
         summary=text("",11,MUTED);summary.setMaxLines(2);filterRow.addView(summary,new LinearLayout.LayoutParams(0,-2,1));
-        Button filter=button("时间/价格筛选");filter.setTextSize(12);filter.setBackgroundColor(Color.TRANSPARENT);filterRow.addView(filter,new LinearLayout.LayoutParams(dp(104),dp(38)));filter.setOnClickListener(v->showFilters());
         listScroll=new ScrollView(this);listScroll.setClipToPadding(false);listScroll.setFillViewport(false);root.addView(listScroll,new LinearLayout.LayoutParams(-1,0,1));rows=new LinearLayout(this);rows.setOrientation(LinearLayout.VERTICAL);rows.setPadding(0,0,0,dp(16));listScroll.addView(rows);
     }
     private interface ChoiceAction { void select(int which); }
@@ -208,7 +202,6 @@ public class MainActivity extends Activity implements LocationListener {
     public void onProviderDisabled(String p){} public void onProviderEnabled(String p){} public void onStatusChanged(String p,int s,Bundle b){}
     protected void onDestroy(){super.onDestroy();locationHandler.removeCallbacks(expireLocation);try{manager.removeUpdates(this);}catch(Exception ignored){}}
     private int parse(String s){try{return Integer.parseInt(s.substring(0,2))*60+Integer.parseInt(s.substring(3,5));}catch(Exception e){return -1;}}
-    private String clock(int value){return String.format(Locale.CHINA,"%02d:%02d",value/60,value%60);}
     private android.app.Dialog bottomSheet(LinearLayout content){
         android.app.Dialog dialog=new android.app.Dialog(this);dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);dialog.setContentView(content);
         Window window=dialog.getWindow();if(window!=null){window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));window.setGravity(Gravity.BOTTOM);window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);WindowManager.LayoutParams attrs=window.getAttributes();attrs.dimAmount=.35f;window.setAttributes(attrs);}
@@ -220,58 +213,9 @@ public class MainActivity extends Activity implements LocationListener {
         ScrollView scroll=new ScrollView(this){@Override protected void onMeasure(int w,int h){int max=(int)(getResources().getDisplayMetrics().heightPixels*.52f);if(View.MeasureSpec.getMode(h)!=View.MeasureSpec.UNSPECIFIED)max=Math.min(max,View.MeasureSpec.getSize(h));super.onMeasure(w,View.MeasureSpec.makeMeasureSpec(max,View.MeasureSpec.AT_MOST));}};
         scroll.setFillViewport(false);scroll.addView(body);return scroll;
     }
-    private void showFilters(){
-        LinearLayout panel=sheetPanel();panel.addView(sheetTitle("时间与价格筛选"),margin(-1,-2,0,8));
-        LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);box.setPadding(0,dp(4),0,dp(8));
-        RadioGroup kind=new RadioGroup(this);RadioButton point=new RadioButton(this),period=new RadioButton(this);
-        point.setId(View.generateViewId());period.setId(View.generateViewId());point.setText("按到站时刻");period.setText("按预约时间段");styleRadio(point);styleRadio(period);kind.addView(point);kind.addView(period);box.addView(kind);kind.check(rangeEnabled?period.getId():point.getId());
-        int[] times={rangeStart,rangeEnd};LinearLayout timeRow=new LinearLayout(this);box.addView(timeRow);
-        Button start=button("开始 "+clock(times[0])),end=button("结束 "+clock(times[1]));timeRow.addView(start,new LinearLayout.LayoutParams(0,-2,1));timeRow.addView(end,new LinearLayout.LayoutParams(0,-2,1));
-        start.setOnClickListener(v->new TimePickerDialog(this,(picker,h,m)->{times[0]=h*60+m;start.setText("开始 "+clock(times[0]));},times[0]/60,times[0]%60,true).show());
-        end.setOnClickListener(v->new TimePickerDialog(this,(picker,h,m)->{times[1]=h*60+m;end.setText("结束 "+clock(times[1]));},times[1]/60,times[1]%60,true).show());
-        box.addView(text("结束早于开始表示次日；相同表示全天。",12,MUTED));
-        RadioGroup modes=new RadioGroup(this);RadioButton low=new RadioButton(this),high=new RadioButton(this),all=new RadioButton(this);
-        low.setId(View.generateViewId());high.setId(View.generateViewId());all.setId(View.generateViewId());low.setText("按时段最低价筛选");high.setText("按时段最高价筛选");all.setText("整个时段的价格都符合");styleRadio(low);styleRadio(high);styleRadio(all);modes.addView(low);modes.addView(high);modes.addView(all);modes.check(priceMode==PriceFilter.Mode.MAXIMUM?high.getId():priceMode==PriceFilter.Mode.ALL?all.getId():low.getId());box.addView(modes);
-        LinearLayout limits=new LinearLayout(this);box.addView(limits);EditText lower=new EditText(this),upper=new EditText(this);
-        lower.setSingleLine();upper.setSingleLine();lower.setInputType(InputType.TYPE_CLASS_NUMBER|InputType.TYPE_NUMBER_FLAG_DECIMAL);upper.setInputType(InputType.TYPE_CLASS_NUMBER|InputType.TYPE_NUMBER_FLAG_DECIMAL);lower.setTextColor(INK);upper.setTextColor(INK);lower.setHintTextColor(MUTED);upper.setHintTextColor(MUTED);lower.setBackgroundTintList(ColorStateList.valueOf(MUTED));upper.setBackgroundTintList(ColorStateList.valueOf(MUTED));
-        lower.setHint("最低价（元/度）");upper.setHint("最高价（元/度）");if(minLimit!=null)lower.setText(String.valueOf(minLimit));if(maxLimit!=null)upper.setText(String.valueOf(maxLimit));limits.addView(lower,new LinearLayout.LayoutParams(0,-2,1));limits.addView(upper,new LinearLayout.LayoutParams(0,-2,1));
-        box.addView(text("价格上下限可留空，包含边界。时间段内未完整覆盖价格的站点不参与时段筛选。",12,MUTED));
-        panel.addView(sheetScroll(box),new LinearLayout.LayoutParams(-1,-2));
-        LinearLayout footer=new LinearLayout(this);footer.setGravity(Gravity.CENTER_VERTICAL);panel.addView(footer,margin(-1,dp(46),8,0));
-        Button reset=button("重置"),cancel=button("取消"),apply=button("应用筛选");reset.setBackground(touchShape(CANVAS,12,0));reset.setTextColor(MUTED);cancel.setBackground(touchShape(CANVAS,12,0));cancel.setTextColor(MUTED);apply.setBackground(touchShape(GREEN,12,0));apply.setTextColor(CANVAS);
-        footer.addView(reset,new LinearLayout.LayoutParams(0,-1,1));LinearLayout.LayoutParams side=new LinearLayout.LayoutParams(0,-1,1);side.leftMargin=dp(8);footer.addView(cancel,side);LinearLayout.LayoutParams main=new LinearLayout.LayoutParams(0,-1,1.4f);main.leftMargin=dp(8);footer.addView(apply,main);
-        android.app.Dialog dialog=bottomSheet(panel);
-            reset.setOnClickListener(v->{rangeEnabled=false;minLimit=null;maxLimit=null;priceMode=PriceFilter.Mode.MINIMUM;dialog.dismiss();render();});
-            cancel.setOnClickListener(v->dialog.dismiss());
-            apply.setOnClickListener(v->{
-                Double lo,hi;try{String a=lower.getText().toString().trim(),b=upper.getText().toString().trim();lo=a.isEmpty()?null:Double.valueOf(a);hi=b.isEmpty()?null:Double.valueOf(b);if((lo!=null&&(lo.isNaN()||lo.isInfinite()||lo<0))||(hi!=null&&(hi.isNaN()||hi.isInfinite()||hi<0))||(lo!=null&&hi!=null&&lo>hi))throw new IllegalArgumentException();}catch(Exception ex){Toast.makeText(this,"请输入有效价格，最低价不能高于最高价",Toast.LENGTH_LONG).show();return;}
-                rangeEnabled=kind.getCheckedRadioButtonId()==period.getId();rangeStart=times[0];rangeEnd=times[1];minLimit=lo;maxLimit=hi;priceMode=modes.getCheckedRadioButtonId()==high.getId()?PriceFilter.Mode.MAXIMUM:modes.getCheckedRadioButtonId()==all.getId()?PriceFilter.Mode.ALL:PriceFilter.Mode.MINIMUM;dialog.dismiss();render();
-            });
-    }
-    private void styleRadio(RadioButton radio){radio.setTextColor(INK);radio.setButtonTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{GREEN,MUTED}));}
     private JSONObject price(JSONObject s){JSONArray p=s.optJSONArray("periods");if(p==null)return null;for(int i=0;i<p.length();i++){JSONObject r=p.optJSONObject(i);if(r==null)continue;int start=parse(r.optString("start")),end=parse(r.optString("end"));if(i==p.length()-1&&(end==0||end==1439))end=1440;if(start>=0&&start<=minute&&minute<end)return r;}return null;}
-    private PriceFilter.Result rangePrice(JSONObject s){
-        ArrayList<PriceFilter.Period> periods=new ArrayList<>();JSONArray data=s.optJSONArray("periods");
-        if(data!=null)for(int i=0;i<data.length();i++){JSONObject p=data.optJSONObject(i);if(p==null)continue;int start=parse(p.optString("start")),end=parse(p.optString("end"));if(i==data.length()-1&&(end==0||end==1439))end=1440;Double value=p.has("reference")&&!p.isNull("reference")?p.optDouble("reference",Double.NaN):null;if(start>=0&&end>=0)periods.add(new PriceFilter.Period(start,end,value));}
-        return PriceFilter.evaluate(periods,rangeStart,rangeEnd);
-    }
-    private boolean passes(JSONObject s){
-        if(rangeEnabled)return rangePrice(s).matches(minLimit,maxLimit,priceMode);
-        if(minLimit==null&&maxLimit==null)return true;
-        JSONObject p=price(s);if(p==null||!p.has("reference")||p.isNull("reference"))return false;double value=p.optDouble("reference",Double.NaN);
-        return !Double.isNaN(value)&&!Double.isInfinite(value)&&(minLimit==null||value>=minLimit)&&(maxLimit==null||value<=maxLimit);
-    }
-    private String rangeSegments(JSONObject station){
-        JSONArray prices=station.optJSONArray("periods");if(prices==null)return "";
-        int stop=rangeEnd<=rangeStart?rangeEnd+1440:rangeEnd;StringBuilder text=new StringBuilder("时段价格：");
-        for(int day=0;day<=1;day++)for(int i=0;i<prices.length();i++){
-            JSONObject row=prices.optJSONObject(i);if(row==null)continue;int a=parse(row.optString("start")),b=parse(row.optString("end"));if(i==prices.length()-1&&(b==0||b==1439))b=1440;
-            if(a<0||b<=a||!row.has("reference")||row.isNull("reference"))continue;int from=Math.max(rangeStart,a+day*1440),to=Math.min(stop,b+day*1440);if(from>=to)continue;
-            if(text.length()>5)text.append("；");text.append(day==1?"次日 ":"").append(clock(from%1440)).append("–").append(to==1440?"24:00":clock(to%1440)).append(" ").append(String.format(Locale.CHINA,"%.2f",row.optDouble("reference")));
-        }return text.toString();
-    }
     private void renderPreservingScroll(){if(listScroll==null)return;int y=listScroll.getScrollY();render();listScroll.post(()->listScroll.scrollTo(0,y));}
-    private void render(){if(rows==null)return;listScroll.scrollTo(0,0);locationButton.setText(converted==null?"定位":"重新定位");updateSortButton(priceSortButton,priceSortChosen?(priceDescending?"价格最高 ▾":"价格最低 ▾"):"价格排序 ▾",priceSortChosen);updateSortButton(distanceSortButton,distanceSortChosen?(distanceDescending?"距离最远 ▾":"距离最近 ▾"):"距离排序 ▾",distanceSortChosen);updateSortButton(distanceFilterButton,distanceLimit==0?"不限距离 ▾":(distanceLimit/1000)+" km 内 ▾",distanceLimit!=0);timeLabel.setText(rangeEnabled?"时段 "+clock(rangeStart)+"–"+clock(rangeEnd)+(rangeEnd<=rangeStart?" 次日":""):String.format(Locale.CHINA,"到站时间  %02d:%02d",minute/60,minute%60));rows.removeAllViews();String q=search.getText().toString().trim().toLowerCase(Locale.ROOT);ArrayList<JSONObject> all=new ArrayList<>();for(int i=0;i<stations.length();i++){JSONObject s=stations.optJSONObject(i);if(s!=null&&(s.optString("name")+s.optString("address")+s.optString("provider")).toLowerCase(Locale.ROOT).contains(q)&&passes(s)&&(distanceLimit==0||distanceMeters(s)<=distanceLimit))all.add(s);}
+    private void render(){if(rows==null)return;listScroll.scrollTo(0,0);locationButton.setText(converted==null?"定位":"重新定位");updateSortButton(priceSortButton,priceSortChosen?(priceDescending?"价格最高 ▾":"价格最低 ▾"):"价格排序 ▾",priceSortChosen);updateSortButton(distanceSortButton,distanceSortChosen?(distanceDescending?"距离最远 ▾":"距离最近 ▾"):"距离排序 ▾",distanceSortChosen);updateSortButton(distanceFilterButton,distanceLimit==0?"不限距离 ▾":(distanceLimit/1000)+" km 内 ▾",distanceLimit!=0);timeLabel.setText(String.format(Locale.CHINA,"到站时间  %02d:%02d",minute/60,minute%60));rows.removeAllViews();String q=search.getText().toString().trim().toLowerCase(Locale.ROOT);ArrayList<JSONObject> all=new ArrayList<>();for(int i=0;i<stations.length();i++){JSONObject s=stations.optJSONObject(i);if(s!=null&&(s.optString("name")+s.optString("address")+s.optString("provider")).toLowerCase(Locale.ROOT).contains(q)&&(distanceLimit==0||distanceMeters(s)<=distanceLimit))all.add(s);}
         Collections.sort(all,(a,b)->compareSort(a,b));
         String order=sortByDistance?(distanceDescending?"距离由远到近":"距离由近到远"):(priceDescending?"价格由高到低":"价格由低到高");
         String range=distanceLimit==0?"不限距离":(distanceLimit/1000)+"km内";
@@ -282,10 +226,9 @@ public class MainActivity extends Activity implements LocationListener {
             LinearLayout nameColumn=new LinearLayout(this);nameColumn.setOrientation(LinearLayout.VERTICAL);top.addView(nameColumn,new LinearLayout.LayoutParams(0,-2,1));
             TextView name=text(s.optString("name","未命名站点"),15,INK);name.setTypeface(Typeface.DEFAULT,Typeface.BOLD);name.setLineSpacing(dp(3),1f);nameColumn.addView(name);
             TextView meta=text(distance(s)+"   ·   "+s.optString("type","类型未知"),12,GREEN);meta.setPadding(0,dp(7),0,0);nameColumn.addView(meta);
-            JSONObject p=price(s);PriceFilter.Result rp=rangeEnabled?rangePrice(s):null;String amountText=rangeEnabled?String.format(Locale.CHINA,"%.2f–%.2f",rp.minPrice,rp.maxPrice):p==null||p.isNull("reference")?"暂无报价":String.format(Locale.CHINA,"%.2f",p.optDouble("reference",0));
+            JSONObject p=price(s);String amountText=p==null||p.isNull("reference")?"暂无报价":String.format(Locale.CHINA,"%.2f",p.optDouble("reference",0));
             LinearLayout priceColumn=new LinearLayout(this);priceColumn.setGravity(Gravity.RIGHT);priceColumn.setOrientation(LinearLayout.VERTICAL);LinearLayout.LayoutParams pcp=new LinearLayout.LayoutParams(-2,-2);pcp.leftMargin=dp(12);top.addView(priceColumn,pcp);
-            TextView amount=text(amountText,rangeEnabled?15:23,ACCENT);amount.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));priceColumn.addView(amount);TextView unit=text("元/度  参考价",10,MUTED);unit.setPadding(0,dp(4),0,0);priceColumn.addView(unit);
-            if(rangeEnabled){TextView segment=text(rangeSegments(s),12,MUTED);segment.setPadding(0,dp(8),0,0);card.addView(segment);}
+            TextView amount=text(amountText,23,ACCENT);amount.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));priceColumn.addView(amount);TextView unit=text("元/度  参考价",10,MUTED);unit.setPadding(0,dp(4),0,0);priceColumn.addView(unit);
             TextView addr=text(s.optString("address","地址未知"),12,MUTED);addr.setPadding(0,dp(10),0,0);addr.setMaxLines(2);addr.setEllipsize(TextUtils.TruncateAt.END);card.addView(addr);
             String observed=s.optString("observedAt","").replace('T',' ');if(observed.length()>16)observed=observed.substring(0,16);
             LinearLayout actions=new LinearLayout(this);actions.setGravity(Gravity.CENTER_VERTICAL);card.addView(actions,margin(-1,dp(38),10,0));
@@ -300,7 +243,7 @@ public class MainActivity extends Activity implements LocationListener {
         if(xMissing||yMissing)return xMissing==yMissing?0:(xMissing?1:-1);
         return (sortByDistance?distanceDescending:priceDescending)?Double.compare(y,x):Double.compare(x,y);
     }
-    private double value(JSONObject s){if(rangeEnabled){PriceFilter.Result result=rangePrice(s);return priceMode==PriceFilter.Mode.MAXIMUM?result.maxPrice:result.minPrice;}JSONObject p=price(s);return p==null||!p.has("reference")||p.isNull("reference")?Double.NaN:p.optDouble("reference",Double.NaN);}
+    private double value(JSONObject s){JSONObject p=price(s);return p==null||!p.has("reference")||p.isNull("reference")?Double.NaN:p.optDouble("reference",Double.NaN);}
     private double distanceMeters(JSONObject s){if(converted==null||!s.has("latitude")||s.isNull("latitude")||!s.has("longitude")||s.isNull("longitude"))return Double.POSITIVE_INFINITY;double lat=s.optDouble("latitude",Double.NaN),lon=s.optDouble("longitude",Double.NaN);if(Double.isNaN(lat)||Double.isNaN(lon))return Double.POSITIVE_INFINITY;float[] result=new float[1];Location.distanceBetween(converted[0],converted[1],lat,lon,result);return result[0];}
     private String distance(JSONObject s){if(converted==null)return "距离未知";double meters=distanceMeters(s);if(Double.isInfinite(meters))return "暂无坐标";return meters<1000?String.format(Locale.CHINA,"%.0f 米",meters):String.format(Locale.CHINA,"%.1f 公里",meters/1000);}
     private void showPeriods(JSONObject s){
